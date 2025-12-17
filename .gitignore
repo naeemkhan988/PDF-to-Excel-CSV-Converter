@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.__pyc
+.env
+logs/
+*.log 
+temp_processing/
+cache/
+uploads/
+outputs/
+ocr_models/
+.DS_Store
+Thumbs.db

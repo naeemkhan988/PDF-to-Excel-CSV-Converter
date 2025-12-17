@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="200" height="200" rx="40" fill="url(#gradient)" />
+  <path d="M60,80 L140,80 L140,120 L60,120 Z" fill="white" opacity="0.9"/>
+  <path d="M70,100 L130,100" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <path d="M80,60 L80,140" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120,60 L120,140" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <text x="100" y="170" text-anchor="middle" fill="white" font-family="Arial" font-size="18" font-weight="bold">
+    PDF CONVERTER
+  </text>
+</svg>

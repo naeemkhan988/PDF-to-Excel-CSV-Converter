@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Conversion Complete | PDF Converter{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center py-8">
+        <div class="success-icon mb-6">
+            <i class="fas fa-check-circle fa-5x text-green-500"></i>
+        </div>
+        
+        <h1 class="text-3xl font-bold mb-2">Conversion Successful!</h1>
+        <p class="text-gray-600 mb-8">Your PDF has been converted to Excel format</p>
+        
+        <div class="max-w-4xl mx-auto">
+            <!-- Stats -->
+            <div class="result-stats mb-8">
+                <div class="stat-item">
+                    <div class="stat-value">{{ row_count }}</div>
+                    <div class="stat-label">Total Rows</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ col_count }}</div>
+                    <div class="stat-label">Total Columns</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ file_size_mb }}</div>
+                    <div class="stat-label">File Size (MB)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ processing_time }}</div>
+                    <div class="stat-label">Processing Time (s)</div>
+                </div>
+            </div>
+            
+            <!-- Download Options -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                <h2 class="text-xl font-bold mb-4">Download Your Files</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for output in outputs %}
+                    <div class="border dark:border-gray-700 rounded-xl p-4 hover:border-primary transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-file-excel text-primary text-xl"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">{{ output[0] }}</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Excel Format</div>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('download', filename=output[0]) }}" 
+                           class="btn btn-primary w-full mt-2">
+                            <i class="fas fa-download"></i> Download Excel
+                        </a>
+                    </div>
+                    
+                    <div class="border dark:border-gray-700 rounded-xl p-4 hover:border-primary transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-file-csv text-primary text-xl"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">{{ output[1] }}</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">CSV Format</div>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('download', filename=output[1]) }}" 
+                           class="btn btn-primary w-full mt-2">
+                            <i class="fas fa-download"></i> Download CSV
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Preview Section -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
+                <h2 class="text-xl font-bold mb-4">Data Preview</h2>
+                <div class="preview-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                {% for column in preview_columns %}
+                                <th>{{ column }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in preview_data %}
+                            <tr>
+                                {% for cell in row %}
+                                <td>{{ cell }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                    Showing {{ preview_data|length }} of {{ row_count }} rows
+                </p>
+            </div>
+            
+            <!-- Actions -->
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Convert Another File
+                </a>
+                <button onclick="window.print()" class="btn btn-outline">
+                    <i class="fas fa-print"></i> Print Results
+                </button>
+                <button class="btn btn-secondary" onclick="shareResults()">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+            
+            <!-- Notes -->
+            <div class="mt-8 text-sm text-gray-500 dark:text-gray-400">
+                <p class="mb-2">
+                    <i class="fas fa-info-circle"></i>
+                    Files will be automatically deleted after 24 hours for security.
+                </p>
+                <p>
+                    <i class="fas fa-redo"></i>
+                    Need different settings? Upload the file again with new options.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function shareResults() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'PDF Conversion Complete',
+            text: 'I just converted a PDF to Excel using PDF Converter!',
+            url: window.location.href
+        });
+    } else {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            alert('Link copied to clipboard!');
+        });
+    }
+}
+</script>
+{% endblock %}

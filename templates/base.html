@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI-Powered PDF to Excel/CSV Converter | Professional PDF Data Extraction{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+    <link rel="alternate icon" type="image/jpeg" href="{{ url_for('static', filename='images/logo.jpg') }}">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="{{ config.THEME.primary }}">
+    <meta name="msapplication-navbutton-color" content="{{ config.THEME.primary }}">
+    <meta name="apple-mobile-web-app-status-bar-style" content="{{ config.THEME.primary }}">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PDF Converter">
+    
+    {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="{{ url_for('index') }}" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-file-export"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="text-gradient">PDF</span> Converter
+                </div>
+            </a>
+            
+            <nav class="nav">
+                <a href="#features" class="nav-link">
+                    <i class="fas fa-star"></i> Features
+                </a>
+                <a href="#upload" class="nav-link">
+                    <i class="fas fa-upload"></i> Upload
+                </a>
+                <a href="#history" class="nav-link">
+                    <i class="fas fa-history"></i> History
+                </a>
+                <div class="flex items-center gap-2">
+                    <span class="text-sm opacity-75">Converted:</span>
+                    <span class="font-semibold text-primary" id="totalConversions">0</span>
+                </div>
+                <button id="themeToggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Processing Modal -->
+    <div id="processingModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="processing-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            
+            <h2 class="text-center text-2xl font-bold mb-2">Processing Your PDF</h2>
+            <p id="progressMessage" class="text-center text-gray-600 mb-6">Initializing...</p>
+            
+            <div class="progress-container">
+                <div class="progress-header flex justify-between items-center mb-2">
+                    <span class="font-medium">Progress</span>
+                    <span id="progressText" class="font-bold text-primary">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="file-info mt-6" id="metadataInfo">
+                <div class="spinner-sm mx-auto"></div>
+                <p class="text-center text-sm text-gray-500 mt-2">Analyzing PDF...</p>
+            </div>
+            
+            <div class="text-center mt-8">
+                <p class="text-sm text-gray-500">
+                    <i class="fas fa-info-circle"></i>
+                    Large PDFs may take several minutes to process
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="result-content"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>PDF Converter</h3>
+                <p class="opacity-75">Professional PDF to Excel/CSV conversion with advanced data extraction and cleaning.</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="text-white hover:text-primary transition-colors" title="GitHub">
+                        <i class="fab fa-github fa-lg"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors" title="Twitter">
+                        <i class="fab fa-twitter fa-lg"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors" title="LinkedIn">
+                        <i class="fab fa-linkedin fa-lg"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#upload"><i class="fas fa-upload"></i> Upload PDF</a></li>
+                    <li><a href="#features"><i class="fas fa-star"></i> Features</a></li>
+                    <li><a href="#history"><i class="fas fa-history"></i> History</a></li>
+                    <li><a href="#" id="cleanupBtn"><i class="fas fa-trash"></i> Cleanup Files</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Statistics</h3>
+                <div class="mt-2">
+                    <div class="flex justify-between py-2 border-b border-white/10">
+                        <span>Total Conversions:</span>
+                        <span class="font-semibold text-primary" id="totalConversionsFooter">0</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-white/10">
+                        <span>Total Rows Processed:</span>
+                        <span class="font-semibold text-primary" id="totalRows">0</span>
+                    </div>
+                    <div class="flex justify-between py-2">
+                        <span>Max File Size:</span>
+                        <span class="font-semibold text-primary">{{ config.MAX_CONTENT_LENGTH//(1024*1024) }}MB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 PDF Converter. All rights reserved.</p>
+            <p class="mt-1 text-sm opacity-50">Professional PDF data extraction powered by advanced algorithms.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+    
+    <script>
+        // Initialize total conversions in footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const totalConv = document.getElementById('totalConversions');
+            const totalConvFooter = document.getElementById('totalConversionsFooter');
+            if (totalConv && totalConvFooter) {
+                totalConvFooter.textContent = totalConv.textContent;
+            }
+        });
+    </script>
+</body>
+</html>

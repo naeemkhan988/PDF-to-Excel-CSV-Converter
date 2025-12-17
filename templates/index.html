@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}PDF to Excel/CSV Converter | Professional PDF Data Extraction{% endblock %}
+
+{% block head %}
+<!-- Additional meta tags for social sharing -->
+<meta property="og:title" content="AI-Powered PDF to Excel/CSV Converter">
+<meta property="og:description" content="Convert PDF files to Excel and CSV formats with professional data extraction and cleaning.">
+<meta property="og:image" content="{{ url_for('static', filename='images/logo.svg', _external=True) }}">
+<meta property="og:url" content="{{ request.url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="slide-in-down">Extract Data from PDFs</h1>
+        <p class="hero-subtitle slide-in-up delay-1">
+            Convert PDF documents to Excel spreadsheets and CSV files with perfect accuracy.
+            Extract tables, text, and data automatically with our advanced processing engine.
+        </p>
+        
+        <div class="btn-group slide-in-up delay-2">
+            <a href="#upload" class="btn btn-primary btn-lg">
+                <i class="fas fa-upload mr-2"></i> Upload PDF
+            </a>
+            <a href="#features" class="btn btn-outline btn-lg">
+                <i class="fas fa-play-circle mr-2"></i> Watch Demo
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Upload Section -->
+<section id="upload" class="upload-section">
+    <div class="container">
+        <div class="upload-card">
+            <div class="text-center mb-8">
+                <h2 class="slide-in-left">Convert Your PDF</h2>
+                <p class="text-gray-600 slide-in-right">Upload PDF files up to {{ config.MAX_CONTENT_LENGTH//(1024*1024) }}MB</p>
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3 class="upload-instruction">Drag & Drop PDF Files</h3>
+                <p class="upload-subinstruction">or click to browse files on your computer</p>
+                
+                <input type="file" id="fileInput" accept=".pdf" class="hidden">
+                <label for="fileInput" class="btn btn-primary mt-4 px-8">
+                    <i class="fas fa-folder-open mr-2"></i> Choose PDF File
+                </label>
+                
+                <div class="mt-6">
+                    <label for="batchInput" class="text-sm text-gray-600 hover:text-primary cursor-pointer transition-colors">
+                        <i class="fas fa-layer-group mr-2"></i> Upload multiple files
+                    </label>
+                    <input type="file" id="batchInput" accept=".pdf" multiple class="hidden">
+                </div>
+            </div>
+            
+            <div id="fileInfo" class="hidden"></div>
+            <div id="batchContainer" class="hidden"></div>
+            
+            <!-- Processing Options -->
+            <div class="options-panel">
+                <h3 class="flex items-center gap-3 mb-2 slide-in-left">
+                    <div class="option-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    Conversion Settings
+                </h3>
+                <p class="text-gray-600 mb-6 slide-in-right">Customize how your PDF is processed</p>
+                
+                <div class="options-grid">
+                    <div class="option-group animate-on-scroll">
+                        <label class="option-label">
+                            <i class="fas fa-file-export"></i>
+                            Output Format
+                        </label>
+                        <select name="output_format" class="select-input">
+                            <option value="excel">Excel (.xlsx)</option>
+                            <option value="csv">CSV (.csv)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group animate-on-scroll stagger-1">
+                        <label class="option-label">
+                            <i class="fas fa-database"></i>
+                            Extraction Mode
+                        </label>
+                        <select name="extract_mode" class="select-input">
+                            <option value="tables">Tables Only</option>
+                            <option value="text">Text Only</option>
+                            <option value="all">Everything</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group animate-on-scroll stagger-2">
+                        <label class="option-label">
+                            <i class="fas fa-broom"></i>
+                            Data Cleaning
+                        </label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="clean_data" id="clean_data" class="checkbox-input" checked>
+                            <label for="clean_data" class="cursor-pointer">Clean and normalize data</label>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group animate-on-scroll stagger-3">
+                        <label class="option-label">
+                            <i class="fas fa-copy"></i>
+                            Split by Pages
+                        </label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="split_by_page" id="split_by_page" class="checkbox-input">
+                            <label for="split_by_page" class="cursor-pointer">Separate sheets for each page</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button id="convertBtn" class="btn btn-primary btn-lg px-12" disabled>
+                    <i class="fas fa-magic mr-2"></i>
+                    Convert to Excel
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="container py-16">
+    <div class="text-center mb-12">
+        <h2 class="slide-in-left">Why Choose Our PDF Converter?</h2>
+        <p class="text-gray-600 text-lg max-w-3xl mx-auto slide-in-right">
+            Professional-grade PDF data extraction with enterprise-level features
+        </p>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Lightning Fast</h3>
+            <p>Process multi-page PDFs in seconds with our optimized extraction algorithms and parallel processing engine.</p>
+        </div>
+        
+        <div class="feature-card animate-on-scroll stagger-1">
+            <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure & Private</h3>
+            <p>Your files are processed locally and automatically deleted after 24 hours. We never store your data.</p>
+        </div>
+        
+        <div class="feature-card animate-on-scroll stagger-2">
+            <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>High Accuracy</h3>
+            <p>Advanced table detection and data extraction algorithms with 99%+ accuracy for perfect conversions.</p>
+        </div>
+        
+        <div class="feature-card animate-on-scroll stagger-3">
+            <div class="feature-icon">
+                <i class="fas fa-expand"></i>
+            </div>
+            <h3>Large File Support</h3>
+            <p>Handle PDFs up to {{ config.MAX_CONTENT_LENGTH//(1024*1024) }}MB with intelligent memory management.</p>
+        </div>
+        
+        <div class="feature-card animate-on-scroll stagger-4">
+            <div class="feature-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h3>AI-Powered</h3>
+            <p>Intelligent data cleaning, formatting, and structure detection powered by machine learning algorithms.</p>
+        </div>
+        
+        <div class="feature-card animate-on-scroll stagger-5">
+            <div class="feature-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Advanced Options</h3>
+            <p>Customizable extraction settings, batch processing, and multiple output formats for any workflow.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+    <div class="container">
+        <div class="result-stats">
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-value" id="totalConversions">0</div>
+                <div class="stat-label">Total Conversions</div>
+            </div>
+            <div class="stat-item animate-on-scroll stagger-1">
+                <div class="stat-value" id="totalRows">0</div>
+                <div class="stat-label">Rows Processed</div>
+            </div>
+            <div class="stat-item animate-on-scroll stagger-2">
+                <div class="stat-value">{{ config.MAX_CONTENT_LENGTH//(1024*1024) }}</div>
+                <div class="stat-label">Max File Size (MB)</div>
+            </div>
+            <div class="stat-item animate-on-scroll stagger-3">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Accuracy Rate</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- History Section -->
+<section id="history" class="container py-16">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h3>Recent Conversions</h3>
+                <p class="text-gray-600 dark:text-gray-400">Your recently processed files</p>
+            </div>
+            <button id="refreshHistory" class="btn btn-outline">
+                <i class="fas fa-sync mr-2"></i> Refresh
+            </button>
+        </div>
+        
+        <div id="historyList">
+            <div class="text-center py-12">
+                <div class="spinner-md mx-auto"></div>
+                <p class="text-gray-500 dark:text-gray-400">Loading history...</p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                <i class="fas fa-info-circle mr-2"></i>
+                Conversion history is stored temporarily and automatically cleared
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Additional initialization
+    document.addEventListener('DOMContentLoaded', function() {
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Initialize file input validation
+        const fileInput = document.getElementById('fileInput');
+        if (fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file && file.type !== 'application/pdf') {
+                    alert('Please select a PDF file.');
+                    this.value = '';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
